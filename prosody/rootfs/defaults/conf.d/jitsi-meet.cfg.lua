@@ -106,9 +106,16 @@ smacks_hibernation_time = 60;
 smacks_max_old_sessions = 1;
 {{ end }}
 
+{{ if not $ENABLE_AUTH }}
+-- Users of this host are anonymous, so no account data has to survive. Keep
+-- every store in memory: otherwise a client can write private XML storage and
+-- roster entries that stay on disk after it is gone.
+storage = "memory"
+{{ else }}
 -- Keep the mod_smacks hibernation queue store in memory; all other stores
 -- fall back to the default "internal" backend.
 storage = { smacks_h = "memory" }
+{{ end }}
 
 {{ if $ENABLE_JAAS_COMPONENTS }}
 VirtualHost "jigasi.meet.jitsi"
