@@ -84,6 +84,7 @@ services:
             - ENABLE_NO_AUDIO_DETECTION
             - ENABLE_NOISY_MIC_DETECTION
             - ENABLE_OPUS_RED
+            - ENABLE_PRECALL_TEST
             - ENABLE_PREJOIN_PAGE
             - ENABLE_P2P
             - ENABLE_WELCOME_PAGE
@@ -136,6 +137,8 @@ services:
             - NGINX_WORKER_PROCESSES
             - NGINX_WORKER_CONNECTIONS
             - PEOPLE_SEARCH_URL
+            - PRECALL_TEST_HELP_URL
+            - PRECALL_TEST_ICE_URL
             - PREFERRED_LANGUAGE
             - PUBLIC_URL
             - P2P_PREFERRED_CODEC
