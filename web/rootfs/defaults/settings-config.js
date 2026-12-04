@@ -11,6 +11,7 @@
 {{ $ENABLE_ICE_RESTART_ON_NETWORK_CHANGE := .Env.ENABLE_ICE_RESTART_ON_NETWORK_CHANGE | default "false" | toBool -}}
 {{ $ENABLE_NO_AUDIO_DETECTION := .Env.ENABLE_NO_AUDIO_DETECTION | default "true" | toBool -}}
 {{ $ENABLE_P2P := .Env.ENABLE_P2P | default "true" | toBool -}}
+{{ $ENABLE_PRECALL_TEST := .Env.ENABLE_PRECALL_TEST | default "false" | toBool -}}
 {{ $ENABLE_PREJOIN_PAGE := .Env.ENABLE_PREJOIN_PAGE | default "true" | toBool -}}
 {{ $ENABLE_WELCOME_PAGE := .Env.ENABLE_WELCOME_PAGE | default "true" | toBool -}}
 {{ $ENABLE_CLOSE_PAGE := .Env.ENABLE_CLOSE_PAGE | default "false" | toBool -}}
@@ -338,6 +339,16 @@ config.prejoinConfig = {
 // List of buttons to hide from the extra join options dropdown on prejoin screen.
 {{ if .Env.HIDE_PREJOIN_EXTRA_BUTTONS -}}
 config.prejoinConfig.hideExtraJoinButtons = [ '{{ join "','" (splitList "," .Env.HIDE_PREJOIN_EXTRA_BUTTONS | compact) }}' ];
+{{ end -}}
+
+// Check on the prejoin screen that the browser can connect through the TURN servers.
+// PRECALL_TEST_ICE_URL must return { iceServers: [...] } and allow this deployment's origin (CORS).
+{{ if $ENABLE_PRECALL_TEST -}}
+config.prejoinConfig.preCallTestEnabled = true;
+config.prejoinConfig.preCallTestICEUrl = '{{ .Env.PRECALL_TEST_ICE_URL }}';
+{{ if .Env.PRECALL_TEST_HELP_URL -}}
+config.prejoinConfig.preCallTestHelpUrl = '{{ .Env.PRECALL_TEST_HELP_URL }}';
+{{ end -}}
 {{ end -}}
 
 // Welcome page.

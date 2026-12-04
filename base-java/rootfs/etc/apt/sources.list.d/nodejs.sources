@@ -1,5 +1,5 @@
 Types: deb
-URIs: https://deb.nodesource.com/node_20.x
+URIs: https://deb.nodesource.com/node_26.x
 Suites: nodistro
 Components: main
 Signed-By: /usr/share/keyrings/nodesource.gpg
