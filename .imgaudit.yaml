@@ -1,0 +1,6 @@
+# Advisory container image audit. Reports only; it never fails the build.
+fail-on: none
+
+# Skip the images this project builds and publishes itself.
+ignore-images:
+  - ghcr.io/jitsi/*
