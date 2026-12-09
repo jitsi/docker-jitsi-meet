@@ -383,8 +383,8 @@ config.chromeExtensionBanner = {{ .Env.CHROME_EXTENSION_BANNER_JSON }};
 {{ end -}}
 
 // Notifications to hide, by title key, e.g. notify.mediaConnectivityFailed.
-{{ if .Env.DISABLED_NOTIFICATIONS -}}
-config.disabledNotifications = [ '{{ join "','" (splitList "," .Env.DISABLED_NOTIFICATIONS | compact) }}' ];
+{{ if .Env.DISABLED_MEDIA_NOTIFICATIONS -}}
+config.disabledNotifications = [ '{{ join "','" (splitList "," .Env.DISABLED_MEDIA_NOTIFICATIONS | compact) }}' ];
 {{ end -}}
 
 // Disables the dialog that guides the user through unblocking the microphone or camera after access was denied.

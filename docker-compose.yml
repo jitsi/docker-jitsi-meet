@@ -47,7 +47,7 @@ services:
             - DIALIN_NUMBERS_URL
             - DIALOUT_AUTH_URL
             - DIALOUT_CODES_URL
-            - DISABLED_NOTIFICATIONS
+            - DISABLED_MEDIA_NOTIFICATIONS
             - DISABLE_AUDIO_LEVELS
             - DISABLE_AV1_DECODE_FOR_FF
             - DISABLE_DEEP_LINKING
