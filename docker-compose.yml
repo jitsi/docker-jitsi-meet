@@ -48,6 +48,7 @@ services:
             - DIALIN_NUMBERS_URL
             - DIALOUT_AUTH_URL
             - DIALOUT_CODES_URL
+            - DISABLED_MEDIA_NOTIFICATIONS
             - DISABLE_AUDIO_LEVELS
             - DISABLE_AV1_DECODE_FOR_FF
             - DISABLE_DEEP_LINKING
@@ -55,7 +56,10 @@ services:
             - DISABLE_HTTPS
             - DISABLE_KICKOUT
             - DISABLE_LOCAL_RECORDING
+            - DISABLE_PERMISSION_GUIDANCE_DIALOG
+            - DISABLE_PERMISSION_PROMPT_DIALOG
             - DISABLE_POLLS
+            - DISABLE_PREJOIN_AUDIO_CHOICE
             - DISABLE_PRIVATE_CHAT
             - DISABLE_PROFILE
             - DISABLE_REACTIONS
@@ -156,6 +160,7 @@ services:
             - RTCSTATS_URL_BASE
             - RTC_VISUALIZER_URL_BASE
             - RTC_VISUALIZER_PATH
+            - SHOW_PREJOIN_AUDIO_TEST
             - START_AUDIO_MUTED
             - START_AUDIO_ONLY
             - START_SILENT

@@ -50,6 +50,7 @@
 {{ $RESOLUTION_MIN := .Env.RESOLUTION_MIN | default "180" -}}
 {{ $RESOLUTION_WIDTH := .Env.RESOLUTION_WIDTH | default "1280" -}}
 {{ $RESOLUTION_WIDTH_MIN := .Env.RESOLUTION_WIDTH_MIN | default "320" -}}
+{{ $SHOW_PREJOIN_AUDIO_TEST := .Env.SHOW_PREJOIN_AUDIO_TEST | default "true" | toBool -}}
 {{ $START_AUDIO_ONLY := .Env.START_AUDIO_ONLY | default "false" | toBool -}}
 {{ $START_AUDIO_MUTED := .Env.START_AUDIO_MUTED | default 10 -}}
 {{ $START_WITH_AUDIO_MUTED := .Env.START_WITH_AUDIO_MUTED | default "false" | toBool -}}
@@ -64,7 +65,10 @@
 {{ $XMPP_HIDDEN_DOMAIN := .Env.XMPP_HIDDEN_DOMAIN | default "hidden.meet.jitsi" -}}
 {{ $DISABLE_AV1_DECODE_FOR_FF := .Env.DISABLE_AV1_DECODE_FOR_FF | default "true" | toBool -}}
 {{ $DISABLE_DEEP_LINKING  := .Env.DISABLE_DEEP_LINKING | default "false" | toBool -}}
+{{ $DISABLE_PERMISSION_GUIDANCE_DIALOG := .Env.DISABLE_PERMISSION_GUIDANCE_DIALOG | default "false" | toBool -}}
+{{ $DISABLE_PERMISSION_PROMPT_DIALOG := .Env.DISABLE_PERMISSION_PROMPT_DIALOG | default "false" | toBool -}}
 {{ $DISABLE_POLLS := .Env.DISABLE_POLLS | default "false" | toBool -}}
+{{ $DISABLE_PREJOIN_AUDIO_CHOICE := .Env.DISABLE_PREJOIN_AUDIO_CHOICE | default "false" | toBool -}}
 {{ $DISABLE_REACTIONS := .Env.DISABLE_REACTIONS | default "false" | toBool -}}
 {{ $DISABLE_REMOTE_VIDEO_MENU := .Env.DISABLE_REMOTE_VIDEO_MENU | default "false" | toBool -}}
 {{ $DISABLE_PRIVATE_CHAT:= .Env.DISABLE_PRIVATE_CHAT | default "false" | toBool -}}
@@ -337,10 +341,16 @@ config.peopleSearchQueryTypes = ['user','conferenceRooms'];
 
 // Prejoin page.
 config.prejoinConfig = {
+    // Keeps the join by phone dialog and doesn't offer phone audio in the join options or in the meeting.
+    disableAudioChoice: {{ $DISABLE_PREJOIN_AUDIO_CHOICE }},
+
     enabled: {{ $ENABLE_PREJOIN_PAGE }},
 
     // Hides the participant name editing field in the prejoin screen.
-    hideDisplayName: {{ $HIDE_PREJOIN_DISPLAY_NAME }}
+    hideDisplayName: {{ $HIDE_PREJOIN_DISPLAY_NAME }},
+
+    // Offers the audio test in the camera preview.
+    showAudioTest: {{ $SHOW_PREJOIN_AUDIO_TEST }}
 };
 
 // List of buttons to hide from the extra join options dropdown on prejoin screen.
@@ -378,6 +388,17 @@ config.requireDisplayName = {{ $ENABLE_REQUIRE_DISPLAY_NAME }};
 {{ if .Env.CHROME_EXTENSION_BANNER_JSON -}}
 config.chromeExtensionBanner = {{ .Env.CHROME_EXTENSION_BANNER_JSON }};
 {{ end -}}
+
+// Notifications to hide, by title key, e.g. notify.mediaConnectivityFailed.
+{{ if .Env.DISABLED_MEDIA_NOTIFICATIONS -}}
+config.disabledNotifications = [ '{{ join "','" (splitList "," .Env.DISABLED_MEDIA_NOTIFICATIONS | compact) }}' ];
+{{ end -}}
+
+// Disables the dialog that guides the user through unblocking the microphone or camera after access was denied.
+config.disablePermissionGuidanceDialog = {{ $DISABLE_PERMISSION_GUIDANCE_DIALOG }};
+
+// Disables the dialog that explains why the microphone and camera are needed before the browser asks for access.
+config.disablePermissionPromptDialog = {{ $DISABLE_PERMISSION_PROMPT_DIALOG }};
 
 // Disables profile and the edit of all fields from the profile settings (display name and email)
 config.disableProfile = {{ $DISABLE_PROFILE }};
