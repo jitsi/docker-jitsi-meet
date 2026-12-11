@@ -24,6 +24,8 @@ services:
             - GEMINI_API_KEY
             - GEMINI_MODEL
             - LOG_LEVEL=${OPUS_TRANSCRIBER_PROXY_LOG_LEVEL:-info}
+            - MISTRAL_API_KEY
+            - MISTRAL_MODEL
             - OPENAI_API_KEY
             - OPENAI_MODEL
             - PROVIDERS_PRIORITY
