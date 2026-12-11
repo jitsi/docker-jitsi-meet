@@ -34,6 +34,10 @@ RUN \
   cp -a package.json package-lock.json /opt/opus-transcriber-proxy/ && \
   cp -a dist/bundle /opt/opus-transcriber-proxy/dist/ && \
   cp -a build/Release/opus_native.node /opt/opus-transcriber-proxy/build/Release/ && \
+  mkdir -p /opt/opus-transcriber-proxy/licenses && \
+  cp -a LICENSE NOTICE /opt/opus-transcriber-proxy/licenses/ && \
+  cp -a src/OpusDecoder/opus/COPYING \
+    /opt/opus-transcriber-proxy/licenses/libopus-COPYING && \
   cd /opt/opus-transcriber-proxy && \
   npm ci --omit=dev --ignore-scripts
 
