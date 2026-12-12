@@ -140,7 +140,7 @@ modules_enabled = {
 		"s2sout_override";
 		"s2s_whitelist";
 		{{ end -}}
-        {{- if or .Env.TURN_HOST .Env.TURNS_HOST }}
+        {{- if or .Env.STUN_HOST .Env.TURN_HOST .Env.TURNS_HOST }}
         "external_services";
         {{- end }}
 
