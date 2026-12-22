@@ -169,6 +169,7 @@ services:
             - START_WITH_VIDEO_MUTED
             - TOKEN_AUTH_URL
             - TOOLBAR_BUTTONS
+            - TRANSCRIPTION_CUSTOM_LANGUAGES
             - TRANSLATION_LANGUAGES
             - TRANSLATION_LANGUAGES_HEAD
             - TZ
