@@ -71,6 +71,7 @@ jobs:
           build-args: |
             JITSI_RELEASE=stable
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -109,6 +110,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -147,6 +149,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -185,6 +188,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -223,6 +227,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -261,6 +266,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -299,6 +305,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
@@ -337,6 +344,7 @@ jobs:
             JITSI_REPO=${{ env.JITSI_REPO }}
             BASE_TAG=stable-${{ github.event.inputs.version }}
           platforms: linux/amd64,linux/arm64
+          sbom: true
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Install cosign
