@@ -33,6 +33,7 @@
 {{ $ENABLE_TALK_WHILE_MUTED := .Env.ENABLE_TALK_WHILE_MUTED | default "false" | toBool -}}
 {{ $ENABLE_TCC := .Env.ENABLE_TCC | default "true" | toBool -}}
 {{ $ENABLE_THIRD_PARTY_REQUESTS := .Env.ENABLE_THIRD_PARTY_REQUESTS | default "true" | toBool -}}
+{{ $ENABLE_TOKEN_IN_HEADER := .Env.ENABLE_TOKEN_IN_HEADER | default "false" | toBool -}}
 {{ $ENABLE_TRANSCRIPTIONS := .Env.ENABLE_TRANSCRIPTIONS | default "false" | toBool -}}
 {{ $ENABLE_VIRTUAL_BACKGROUND_V2 := .Env.ENABLE_VIRTUAL_BACKGROUND_V2 | default "true" | toBool -}}
 {{ $TRANSLATION_LANGUAGES := .Env.TRANSLATION_LANGUAGES | default "[]" -}}
@@ -456,6 +457,11 @@ config.brandingDataUrl = '{{ .Env.BRANDING_DATA_URL }}';
 {{ if .Env.TOKEN_AUTH_URL -}}
 // Authenticate using external service
 config.tokenAuthUrl = '{{ .Env.TOKEN_AUTH_URL }}';
+{{ end -}}
+
+{{ if $ENABLE_TOKEN_IN_HEADER -}}
+// Send the token to Prosody in a header instead of the URL.
+config.tokenInHeader = true;
 {{ end -}}
 
 
