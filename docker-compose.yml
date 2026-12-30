@@ -545,6 +545,8 @@ services:
             - JVB_XMPP_INTERNAL_MUC_DOMAIN
             - JVB_XMPP_PORT
             - JVB_XMPP_SERVER
+            - LOCAL_ADDRESS
+            - LOCAL_ADDRESS6
             - SENTRY_DSN="${JVB_SENTRY_DSN:-0}"
             - SENTRY_ENVIRONMENT
             - SENTRY_RELEASE

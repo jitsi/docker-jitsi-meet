@@ -23,8 +23,8 @@ if [[ -z "${JVB_ADVERTISE_IPS}" ]]; then
 fi
 
 # Local IP for the ice4j mapping harvester.
-export LOCAL_ADDRESS=$(ip route get 1 | grep -oP '(?<=src )[^ ]+')
-export LOCAL_ADDRESS6=$(ip -6 route get :: | grep -oP '(?<=src )[^ ]+')
+export LOCAL_ADDRESS="${LOCAL_ADDRESS:-$(ip route get 1 | grep -oP '(?<=src )[^ ]+')}"
+export LOCAL_ADDRESS6="${LOCAL_ADDRESS6:-$(ip -6 route get 2000:: 2>/dev/null | grep -oP '(?<=src )[^ ]+' | grep -viE '^fe[89ab][0-9a-f]:')}"
 
 export SENTRY_RELEASE="${SENTRY_RELEASE:-$(apt-cache policy jitsi-videobridge2 | sed -n '/Installed/p' | sed -e 's/[^:]*: //')}"
 
