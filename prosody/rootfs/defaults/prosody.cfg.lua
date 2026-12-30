@@ -132,6 +132,7 @@ modules_enabled = {
 		"http_health";
 		{{ if eq $PROSODY_MODE "brewery" -}}
 		"firewall"; -- Enable firewalling
+		"http"; -- Needed by http_health
 		"secure_interfaces";
 		{{ end -}}
 		{{ if $ENABLE_S2S -}}
