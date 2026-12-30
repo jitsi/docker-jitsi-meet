@@ -1,0 +1,42 @@
+services:
+    # Connect Jicofo and the JVB to prosody-brewery
+    jicofo:
+        environment:
+            - ENABLE_JVB_XMPP_SERVER=1
+        depends_on:
+            - prosody-brewery
+    jvb:
+        environment:
+            - ENABLE_JVB_XMPP_SERVER=1
+        depends_on:
+            - prosody-brewery
+
+    # Internal Prosody, hosts the JVB brewery
+    prosody-brewery:
+        image: ${JITSI_IMAGE_REPO:-ghcr.io/jitsi}/prosody:${JITSI_IMAGE_VERSION:-unstable}
+        restart: ${RESTART_POLICY:-unless-stopped}
+        read_only: true
+        tmpfs:
+            - /run:size=16M,mode=1750,exec
+            - /tmp:size=16M,mode=1777,noexec
+            - /var/lib/prosody:size=16M,mode=0750,uid=1000,gid=1000,noexec
+        expose:
+            - '${JVB_XMPP_PORT:-6222}'
+        environment:
+            - ENABLE_IPV6
+            - ENABLE_TRACING
+            - JICOFO_AUTH_PASSWORD
+            - JVB_AUTH_PASSWORD
+            - JVB_AUTH_USER
+            - JVB_BREWERY_MUC
+            - JVB_XMPP_AUTH_DOMAIN
+            - JVB_XMPP_INTERNAL_MUC_DOMAIN
+            - LOG_LEVEL
+            - PROSODY_MODE=brewery
+            - TRACING_HTTP_ENDPOINT
+            - TZ
+            - XMPP_PORT=${JVB_XMPP_PORT:-6222}
+        networks:
+            meet.jitsi:
+                aliases:
+                    - ${JVB_XMPP_SERVER:-xmpp.jvb.meet.jitsi}
